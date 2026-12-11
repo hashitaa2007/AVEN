@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AVEN – AI Mental Health Companion</title>
+<meta name="claude:search" content="Marketing and sign-in website for AVEN, an AI mental health and wellness companion. Pastel pink, lavender and sky-blue look with a 3D tilting robot mascot, feature cards, helplines and working login/register forms. Similar to a calm wellness app landing page.">
+<style>
+:root{--bg:#f3f0fb;--bg2:#fbeef5;--card:#ffffffcc;--ink:#14213a;--sub:#5d6b86;--pink:#c45b8c;--pink2:#e48bb4;--blue:#4a6fa5;--cyan:#7ccbe6;--line:#d9dcf0;--visor:#0d1424;--shadow:0 20px 50px #8a6fb62e}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1a2b;--bg2:#1a1430;--card:#16253bcc;--ink:#eef2fb;--sub:#a3b1cb;--line:#2a3d5a;--shadow:0 20px 50px #0008}}
+:root[data-theme="dark"]{--bg:#0c1a2b;--bg2:#1a1430;--card:#16253bcc;--ink:#eef2fb;--sub:#a3b1cb;--line:#2a3d5a;--shadow:0 20px 50px #0008}
+*{box-sizing:border-box;margin:0}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:linear-gradient(160deg,var(--bg),var(--bg2));min-height:100vh;overflow-x:hidden;line-height:1.55}
+.blob{position:fixed;border-radius:50%;filter:blur(70px);opacity:.5;z-index:-1;animation:drift 14s ease-in-out infinite alternate}
+.b1{width:380px;height:380px;background:#e9b6d3;top:-80px;left:-80px}.b2{width:420px;height:420px;background:#a9dcf0;bottom:-100px;right:-100px;animation-delay:-6s}.b3{width:300px;height:300px;background:#cdbdf0;top:40%;left:55%}
+@keyframes drift{to{transform:translate3d(60px,40px,0) scale(1.15)}}
+nav{position:sticky;top:12px;z-index:20;margin:12px auto 0;width:min(1120px,calc(100% - 24px));display:flex;align-items:center;gap:14px;padding:10px 14px 10px 18px;background:var(--card);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px;box-shadow:var(--shadow)}
+.logo{font-weight:800;letter-spacing:.14em;color:var(--pink);font-size:1.15rem;margin-right:auto;text-decoration:none}
+nav a.l{color:var(--sub);text-decoration:none;font-size:.92rem}nav a.l:hover{color:var(--pink)}
+@media(max-width:760px){nav a.l{display:none}}
+button{font:inherit;cursor:pointer}
+.btn{border:1px solid var(--line);background:#fff0;color:var(--ink);padding:10px 20px;border-radius:999px;transition:.25s}
+.btn:hover{transform:translateY(-2px);border-color:var(--pink)}
+.btn.p{background:linear-gradient(135deg,var(--pink),var(--pink2));color:#fff;border:0;box-shadow:0 10px 24px #c45b8c55}
+.btn.p:hover{box-shadow:0 14px 30px #c45b8c80}
+.wrap{width:min(1120px,calc(100% - 32px));margin:auto}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;padding:60px 0 40px}
+@media(max-width:860px){.hero{grid-template-columns:1fr;text-align:center}.cta{justify-content:center}}
+.tag{display:inline-block;color:var(--blue);background:var(--card);border:1px solid var(--line);padding:6px 14px;border-radius:999px;font-size:.85rem}
+h1{font-size:clamp(2.2rem,5.5vw,4rem);line-height:1.08;margin:18px 0;font-weight:700}
+h1 span{background:linear-gradient(90deg,var(--pink),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--sub);font-size:1.1rem;max-width:520px}
+@media(max-width:860px){.hero p{margin:auto}}
+.cta{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.stage{perspective:900px;display:grid;place-items:center;min-height:380px}
+.rig{position:relative;width:300px;height:300px;transform-style:preserve-3d;transition:transform .15s ease-out;animation:float 5s ease-in-out infinite}
+@keyframes float{50%{translate:0 -14px}}
+.ring{position:absolute;inset:0;border-radius:50%;border:3px solid var(--cyan);transform:translateZ(-30px);box-shadow:0 0 40px #7ccbe688,inset 0 0 40px #7ccbe644}
+.ring.r2{inset:-26px;border:2px dashed var(--pink2);transform:translateZ(-60px) rotateX(70deg);animation:spin 12s linear infinite}
+.ring.r3{inset:-50px;border:2px solid #cdbdf0;transform:translateZ(-80px) rotateY(70deg);animation:spin 18s linear infinite reverse}
+@keyframes spin{to{rotate:360deg}}
+.rig svg{position:absolute;inset:0;width:100%;height:100%;transform:translateZ(50px);filter:drop-shadow(0 24px 24px #6a4f9a55)}
+.orb{position:absolute;width:16px;height:16px;border-radius:50%;background:var(--pink2);transform:translateZ(110px);animation:float 3s ease-in-out infinite}
+.sec{padding:60px 0}
+.sec h2{font-size:clamp(1.7rem,3.5vw,2.5rem);text-align:center}
+.sec .lead{text-align:center;color:var(--sub);max-width:600px;margin:10px auto 36px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;perspective:1000px}
+.card{background:var(--card);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:28px;padding:26px;box-shadow:var(--shadow);transition:transform .2s ease-out,box-shadow .3s;transform-style:preserve-3d;will-change:transform}
+.card .ic{font-size:2rem;width:60px;height:60px;display:grid;place-items:center;border-radius:20px;background:linear-gradient(135deg,#f6d3e5,#d8e9fb);margin-bottom:14px;transform:translateZ(30px)}
+.card h3{font-size:1.15rem;transform:translateZ(20px)}.card p{color:var(--sub);font-size:.95rem;margin-top:6px}
+.quote{background:linear-gradient(135deg,#c45b8c,#7a6bc4);color:#fff;border-radius:32px;padding:44px;text-align:center;box-shadow:var(--shadow)}
+.quote q{font-size:clamp(1.2rem,2.6vw,1.8rem);font-style:italic;display:block}.quote small{display:block;margin-top:14px;opacity:.9}
+.help{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.help a{display:flex;justify-content:space-between;gap:10px;align-items:center;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px 20px;transition:.25s}
+.help a:hover{transform:translateY(-4px);border-color:var(--pink)}
+.help b{color:var(--pink);white-space:nowrap}.help span{font-size:.85rem;color:var(--sub);display:block}
+.note{text-align:center;color:var(--sub);font-size:.85rem;margin-top:24px}
+footer{padding:40px 0 60px;text-align:center;color:var(--sub);font-size:.9rem}
+.reveal{opacity:0;transform:translateY(30px);transition:1s cubic-bezier(.2,.8,.2,1)}.reveal.in{opacity:1;transform:none}
+.modal{position:fixed;inset:0;background:#0d142488;backdrop-filter:blur(8px);display:none;place-items:center;z-index:50;padding:16px}
+.modal.open{display:grid}
+.box{width:min(420px,100%);background:var(--bg);border:1px solid var(--line);border-radius:32px;padding:28px;box-shadow:0 30px 80px #0006;animation:pop .5s cubic-bezier(.2,1.2,.3,1)}
+@keyframes pop{from{opacity:0;transform:perspective(700px) rotateX(25deg) scale(.9)}}
+.tabs{display:flex;background:var(--card);border-radius:999px;padding:4px;margin:14px 0 18px}
+.tabs button{flex:1;border:0;background:none;padding:9px;border-radius:999px;color:var(--sub)}
+.tabs button.on{background:linear-gradient(135deg,var(--pink),var(--pink2));color:#fff}
+label{display:block;font-size:.85rem;color:var(--blue);margin:12px 0 4px}
+input{width:100%;padding:13px 16px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+input:focus{outline:2px solid var(--pink2);border-color:transparent}
+.err{color:#d6455f;font-size:.85rem;min-height:1.2em;margin-top:10px}
+.x{float:right;border:0;background:none;font-size:1.4rem;color:var(--sub)}
+.box .btn.p{width:100%;margin-top:10px}
+.hide{display:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<nav>
+  <a class="logo" href="#top">AVEN</a>
+  <a class="l" href="#features">Features</a><a class="l" href="#experts">Experts</a><a class="l" href="#privacy">Privacy</a>
+  <span id="authArea"><button class="btn" data-open="login">Login</button> <button class="btn p" data-open="register">Register</button></span>
+</nav>
+
+<main class="wrap" id="top">
+  <section class="hero">
+    <div>
+      <span class="tag">AI wellness companion</span>
+      <h1 id="hello">Hey there, <span>I’m here whenever you want to talk.</span></h1>
+      <p>Welcome to AVEN. Chat, play calming games, follow guided breathing and build gentle daily habits, all in a calm, safe space made for you.</p>
+      <div class="cta"><button class="btn p" data-open="register">Get started free</button><button class="btn" data-open="login">I already have an account</button></div>
+    </div>
+    <div class="stage" id="stage">
+      <div class="rig" id="rig">
+        <div class="ring r3"></div><div class="ring r2"></div><div class="ring"></div>
+        <svg viewBox="0 0 300 300" aria-label="AVEN robot mascot">
+          <defs><linearGradient id="g1" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#e4c4ee"/><stop offset=".5" stop-color="#b9c8f4"/><stop offset="1" stop-color="#bfe9d8"/></linearGradient>
+          <linearGradient id="g2" x1="0" x2="1"><stop offset="0" stop-color="#e9b6d3"/><stop offset="1" stop-color="#c3b6ee"/></linearGradient></defs>
+          <path d="M150 38 L225 235 H190 L150 120 L110 235 H75Z" fill="url(#g1)" opacity=".9"/>
+          <rect x="62" y="96" width="176" height="124" rx="40" fill="url(#g2)"/>
+          <rect x="74" y="106" width="152" height="104" rx="32" fill="#0d1424"/>
+          <rect x="88" y="114" width="124" height="14" rx="7" fill="#2b3548"/>
+          <path d="M100 160q14-20 28 0M172 160q14-20 28 0" stroke="#e0679c" stroke-width="7" fill="none" stroke-linecap="round"/>
+          <path d="M132 178q18 18 36 0" stroke="#e0679c" stroke-width="7" fill="none" stroke-linecap="round"/>
+          <ellipse cx="104" cy="182" rx="9" ry="4" fill="#e0679c" opacity=".7"/><ellipse cx="196" cy="182" rx="9" ry="4" fill="#e0679c" opacity=".7"/>
+        </svg>
+        <i class="orb" style="left:-20px;top:60px"></i><i class="orb" style="right:-10px;bottom:70px;animation-delay:-1.5s;background:var(--cyan)"></i>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="features">
+    <h2 class="reveal">Everything for a calmer mind</h2>
+    <p class="lead reveal">Simple tools that fit into your day. Hover over a card to feel the depth.</p>
+    <div class="grid">
+      <div class="card tilt reveal"><div class="ic">💬</div><h3>Aven Chat</h3><p>Talk about your day, reflect, or try a quick grounding and thought-reframing exercise.</p></div>
+      <div class="card tilt reveal"><div class="ic">🎮</div><h3>Mindful Peace Games</h3><p>Sky Bridge, Word Weaver, Soap Bubbles and Mandala Bloom to quiet a busy head.</p></div>
+      <div class="card tilt reveal"><div class="ic">🧘</div><h3>Guided Yoga & Breathing</h3><p>Step-by-step voice-guided breathing, posture and a calm reset.</p></div>
+      <div class="card tilt reveal"><div class="ic">🎯</div><h3>Daily, Weekly & Monthly Goals</h3><p>Build steady habits, track wellness streaks and celebrate milestones.</p></div>
+      <div class="card tilt reveal"><div class="ic">📞</div><h3>Live Voice Call</h3><p>Speak with AVEN in real time for calm, realistic AI voice support.</p></div>
+      <div class="card tilt reveal"><div class="ic">🪞</div><h3>Personality Reflection</h3><p>A gentle 10-question reflection so AVEN adapts to your style. Not a diagnosis.</p></div>
+    </div>
+  </section>
+
+  <section class="sec"><div class="quote reveal"><q>“Between stimulus and response there is a space. In that space is our power to choose our response.”</q><small>Viktor E. Frankl · Read next: <i>Man’s Search for Meaning</i></small></div>
+    <p class="note reveal">💡 Hydration, 7–8 hours of sleep and a 5-minute morning stretch help stabilise daily mood balance.</p></section>
+
+  <section class="sec" id="experts">
+    <h2 class="reveal">Human care, whenever you need more than AI</h2>
+    <p class="lead reveal">Free 24/7 helplines in India. If you are in immediate danger, call 112.</p>
+    <div class="help reveal">
+      <a href="tel:14416"><div>Tele-MANAS National Line<span>Free 24/7 counselling, 20+ languages</span></div><b>14416</b></a>
+      <a href="tel:18008914416"><div>Tele-MANAS Toll-Free<span>24/7 nationwide</span></div><b>1800 891 4416</b></a>
+      <a href="tel:08046110007"><div>NIMHANS Clinical Support<span>Psychosocial helpline</span></div><b>080 4611 0007</b></a>
+      <a href="tel:+919999666555"><div>Vandrevala Foundation<span>24/7 distress counselling</span></div><b>+91 99996 66555</b></a>
+      <a href="tel:+919820466726"><div>AASRA Crisis Support<span>24/7 confidential</span></div><b>+91 98204 66726</b></a>
+      <a href="tel:112"><div>Emergency Services<span>Immediate response for danger</span></div><b>112</b></a>
+    </div>
+  </section>
+
+  <section class="sec" id="privacy">
+    <h2 class="reveal">Private by design</h2>
+    <p class="lead reveal">Your chats and mood logs are stored privately on your own device. Secret Chats leave zero trace.</p>
+    <p class="note reveal">AVEN is an AI wellness companion, not a therapist. Its reflections are not a clinical diagnosis.</p>
+  </section>
+</main>
+<footer>© AVEN · Made with care for calmer minds</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Account">
+  <div class="box">
+    <button class="x" id="close" aria-label="Close">×</button>
+    <h2 id="mt">Welcome back</h2>
+    <div class="tabs"><button id="tL" class="on">Login</button><button id="tR">Register</button></div>
+    <form id="f" novalidate>
+      <div id="nameRow" class="hide"><label for="nm">Name</label><input id="nm" autocomplete="name" placeholder="Your name"></div>
+      <label for="em">Email</label><input id="em" type="email" autocomplete="email" placeholder="you@example.com">
+      <label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" placeholder="At least 6 characters">
+      <div id="cfRow" class="hide"><label for="cf">Confirm password</label><input id="cf" type="password" autocomplete="new-password"></div>
+      <div class="err" id="err" role="alert"></div>
+      <button class="btn p" id="go" type="submit">Login</button>
+    </form>
+  </div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);let mode='login',user=null;
+try{user=JSON.parse(localStorage.getItem('aven_user')||'null')}catch(e){}
+function paint(){
+  if(user){const n=user.name||user.email.split('@')[0];
+    $('#authArea').innerHTML='<button class="btn" id="out">Sign out</button>';
+    $('#hello').innerHTML='Hey, '+n.toUpperCase()+'. <span>I’m here whenever you want to talk.</span>';
+    $('#out').onclick=()=>{user=null;try{localStorage.removeItem('aven_user')}catch(e){}location.reload()};
+  }
+}
+function setMode(m){mode=m;const r=m==='register';
+  $('#tL').classList.toggle('on',!r);$('#tR').classList.toggle('on',r);
+  $('#nameRow').classList.toggle('hide',!r);$('#cfRow').classList.toggle('hide',!r);
+  $('#go').textContent=r?'Create my account':'Login';$('#mt').textContent=r?'Join AVEN':'Welcome back';$('#err').textContent='';}
+function open(m){setMode(m);$('#modal').classList.add('open');setTimeout(()=>$(m==='register'?'#nm':'#em').focus(),50)}
+document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>open(b.dataset.open));
+$('#close').onclick=()=>$('#modal').classList.remove('open');
+$('#modal').onclick=e=>{if(e.target.id==='modal')$('#modal').classList.remove('open')};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#modal').classList.remove('open')});
+$('#tL').onclick=()=>setMode('login');$('#tR').onclick=()=>setMode('register');
+$('#f').onsubmit=e=>{e.preventDefault();const em=$('#em').value.trim(),pw=$('#pw').value,nm=$('#nm').value.trim(),E=$('#err');
+  if(mode==='register'&&!nm)return E.textContent='Please tell us your name.';
+  if(!/^\S+@\S+\.\S+$/.test(em))return E.textContent='Enter a valid email address.';
+  if(pw.length<6)return E.textContent='Password needs at least 6 characters.';
+  if(mode==='register'&&pw!==$('#cf').value)return E.textContent='Passwords do not match yet.';
+  user={name:nm,email:em};try{localStorage.setItem('aven_user',JSON.stringify(user))}catch(e){}
+  $('#modal').classList.remove('open');paint();scrollTo({top:0,behavior:'smooth'});};
+paint();
+const rig=$('#rig'),stage=$('#stage');
+stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;rig.style.transform=`rotateY(${x*40}deg) rotateX(${-y*35}deg)`});
+stage.addEventListener('pointerleave',()=>rig.style.transform='');
+document.querySelectorAll('.tilt').forEach(c=>{
+  c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`rotateY(${x*16}deg) rotateX(${-y*16}deg) translateZ(14px)`});
+  c.addEventListener('pointerleave',()=>c.style.transform='')});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%3)*90+'ms';io.observe(el)});
+</script>
+</body>
+</html>
